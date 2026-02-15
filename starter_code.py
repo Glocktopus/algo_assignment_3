@@ -12,7 +12,7 @@ import random
 # PART 1: Linear Search
 # ============================================================================
 
-def linear_search(data, target):
+def linear_search(data:list, target):
     """
     Search for target in data using linear search.
     
@@ -35,7 +35,12 @@ def linear_search(data, target):
     """
     # TODO: Implement linear search that loops through each element and returns its index if found and -1 if not found.
     
-    pass # Delete pass and write your code here
+    for i in range(len(data)):
+        if data[i] == target:
+            return i
+
+    return -1
+
 
 
 # ============================================================================
@@ -66,8 +71,17 @@ def binary_search_iterative(data, target):
         binary_search_iterative([1, 2, 5, 8, 9], 7) returns -1
     """
     # TODO: Implement iterative binary search that uses iteration to find the target. Return the index if found and -1 if not found.
-    
-    pass # Delete pass and write your code here
+    low = 0
+    high = len(data) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if data[mid] == target:
+            return mid
+        elif data[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
 
 
 # ============================================================================
@@ -103,9 +117,17 @@ def binary_search_recursive(data, target, left=None, right=None):
         right = len(data) - 1
     
     # TODO: Implement recursive binary search that uses recursion to find the target. Return the index if found and -1 if not found. Note that default parameters are already handled above.
+    if left <= right:
+        mid = (left + right) // 2
+        if data[mid] == target:
+            return mid
+        elif data[mid] < target:
+            return binary_search_recursive(data, target, mid + 1, right)
+        else:
+            return binary_search_recursive(data, target, left, mid - 1)
+    return -1
 
-    
-    pass # Delete pass and write your code here
+
 
 
 # ============================================================================
@@ -283,8 +305,8 @@ if __name__ == "__main__":
     
     # Uncomment these as you complete each part:
     
-    # test_search_correctness()
-    # benchmark_all_datasets()
-    # analyze_preprocessing_costs()
+    test_search_correctness()
+    benchmark_all_datasets()
+    analyze_preprocessing_costs()
     
     print("\n⚠ Uncomment the test functions in the main block to run benchmarks!")
